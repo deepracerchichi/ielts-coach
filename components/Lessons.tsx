@@ -67,7 +67,7 @@ export function Lessons({ open, go }: { open?: string; go?: (t: string) => void 
         </div>
       ))}
       {PRACTICE[lesson.id] && go && (
-        <div className={`${card} flex flex-wrap items-center justify-between gap-3 bg-mustard/25`}>
+        <div className={`${card} flex flex-wrap items-center justify-between gap-3 bg-sage`}>
           <div><div className="font-display text-lg font-bold">See it in practice</div><div className="text-sm text-ink/70">{PRACTICE[lesson.id].label}</div></div>
           <button className={btn} onClick={() => { try { localStorage.setItem("ielts-models-tab", JSON.stringify(PRACTICE[lesson.id].tab)); } catch {} go("Model answers"); window.scrollTo({ top: 0 }); }}>Open model answers</button>
         </div>

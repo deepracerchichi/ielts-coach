@@ -136,12 +136,12 @@ function Dashboard({ scores, target, clear }: { scores: Score[]; target: number;
           <div className="h-72">
             <ResponsiveContainer>
               <LineChart data={data} margin={{ left: -10, right: 10, top: 8 }}>
-                <CartesianGrid stroke="#14213d22" strokeDasharray="3 4" />
-                <XAxis dataKey="n" tick={{ fontSize: 11, fontFamily: "var(--font-typewriter)" }} />
-                <YAxis domain={[3, 9]} tick={{ fontSize: 11, fontFamily: "var(--font-typewriter)" }} />
-                <Tooltip contentStyle={{ border: "2px solid #14213d", borderRadius: 8, background: "#fffaf0" }} />
+                <CartesianGrid stroke="#4a123022" strokeDasharray="3 4" />
+                <XAxis dataKey="n" tick={{ fontSize: 11, fontFamily: "var(--font-dm-sans)" }} />
+                <YAxis domain={[3, 9]} tick={{ fontSize: 11, fontFamily: "var(--font-dm-sans)" }} />
+                <Tooltip contentStyle={{ border: "2px solid #4a1230", borderRadius: 8, background: "#fffafa" }} />
                 <Legend />
-                <ReferenceLine y={target} stroke="#d7263d" strokeDasharray="6 4" label={{ value: `target ${target}`, fill: "#d7263d", fontSize: 11, position: "insideTopRight" }} />
+                <ReferenceLine y={target} stroke="#c22a2a" strokeDasharray="6 4" label={{ value: `target ${target}`, fill: "#c22a2a", fontSize: 11, position: "insideTopRight" }} />
                 {SKILLS.map((s) => <Line key={s} dataKey={s} stroke={COLORS[s]} strokeWidth={3} connectNulls dot={{ r: 4 }} />)}
               </LineChart>
             </ResponsiveContainer>
@@ -297,7 +297,7 @@ function Writing({ add, log, say }: { add: (s: Omit<Score, "id" | "date">) => vo
         </div>
       )}
 
-      <div className={`${card} bg-mustard/25`}>
+      <div className={`${card} bg-sage`}>
         <div className="font-display text-xl font-bold">Get a real mark and feedback</div>
         <p className="mt-1 text-sm text-ink/80">The checker above is only a helper. The fastest way to improve is real feedback on every essay. Copy the request, paste it into your chat with Claude, and you get band scores for all four criteria, your biggest mistakes, and a rewritten paragraph.</p>
         <button className={`${btn} mt-3`} disabled={!text.trim()} onClick={copyRequest}>Copy marking request</button>

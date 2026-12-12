@@ -55,7 +55,7 @@ export function Chunks({ go }: { go?: (t: string) => void }) {
 
       {view === "bank" && (
         <>
-          <div className={`${card} bg-mustard/25`}>
+          <div className={`${card} bg-sage`}>
             <div className="font-display text-xl font-bold">{known} / {TARGET} chunks learned</div>
             <div className="mt-2 h-3 w-full rounded-full border-2 border-ink bg-cream"><div className="h-full rounded-full bg-airmail-red" style={{ width: `${Math.min(100, (known / TARGET) * 100)}%` }} /></div>
             <p className="mt-2 text-xs text-ink/70">Tick a chunk when you can use it without thinking. Aim for 30 to 40, and use them in every practice essay. When you read a model answer, add whole phrases here, not single words.</p>

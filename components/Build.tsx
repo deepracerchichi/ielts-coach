@@ -183,7 +183,7 @@ export function Build({ say }: { say?: (m: string) => void }) {
       )}
 
       {shown && (
-        <div className={`${card} bg-mustard/25`}>
+        <div className={`${card} bg-sage`}>
           <div className="font-display text-xl font-bold">A model {stage.name.toLowerCase()}</div>
           <p className="mt-2 rounded-lg bg-white p-3 text-[15px] leading-relaxed">{stage.model}</p>
           <div className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/60">Why it works</div>

@@ -15,7 +15,7 @@ export function Anatomy({ task, go }: { task: 1 | 2 | "speaking" | "reading"; go
       <div className={card}>
         <div className="font-display text-xl font-bold">{data.title}</div>
         <p className="mt-2 text-sm text-ink/80">{data.intro}</p>
-        <div className="mt-3 rounded-lg bg-mustard/25 p-3 text-sm"><b>Order:</b> {data.order}</div>
+        <div className="mt-3 rounded-lg bg-sage p-3 text-sm"><b>Order:</b> {data.order}</div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -102,7 +102,7 @@ export function Anatomy({ task, go }: { task: 1 | 2 | "speaking" | "reading"; go
       )}
 
       {go && (
-        <div className={`${card} bg-mustard/25`}>
+        <div className={`${card} bg-sage`}>
           <b className="text-sm">{task === 1 || task === 2 ? "See all the parts working together" : "Practise it now"}</b>
           <p className="mt-1 text-sm">{task === "speaking" ? "Do a Speaking mock, or read the annotated Speaking answers." : task === "reading" ? "Do a timed Reading section from a real Cambridge test, or see worked examples." : "Open a full model answer. Tap each coloured part to see why it works."}</p>
           <div className="mt-2 flex flex-wrap gap-4">

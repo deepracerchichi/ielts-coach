@@ -104,11 +104,11 @@ export function Today({ ranked, vocabDue, errorCount, lesson, go }: { ranked: Sk
           <span className="notch-top hidden sm:block" style={{ right: 219 }} />
           <span className="notch-bot hidden sm:block" style={{ right: 219 }} />
           <div className="p-6 sm:p-7">
-            <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-ink/60"><span>Boarding pass</span><span>IELTS · Academic</span></div>
+            <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-ink/60"><span className="text-airmail-blue">Boarding pass</span><span className="text-stamp-green">IELTS · Academic</span></div>
             <div className="mt-4 flex items-end gap-4">
               <div><div className="font-mono text-[10px] uppercase tracking-widest text-ink/50">From</div><div className="font-display text-5xl font-bold leading-none">Day {day}</div></div>
               <div className="mb-2 flex-1 border-t-2 border-dashed border-ink/50" />
-              <div className="mb-1 text-2xl">✈</div>
+              <div className="mb-1 text-2xl text-airmail-blue">✈</div>
               <div className="mb-2 flex-1 border-t-2 border-dashed border-ink/50" />
               <div className="text-right"><div className="font-mono text-[10px] uppercase tracking-widest text-ink/50">To</div><div className="font-display text-5xl font-bold leading-none">{total}</div></div>
             </div>
@@ -117,14 +117,14 @@ export function Today({ ranked, vocabDue, errorCount, lesson, go }: { ranked: Sk
               <div className="col-span-2"><div className="font-mono text-[10px] uppercase tracking-widest text-ink/50">Tonight</div><div className="font-semibold leading-snug">{title}</div></div>
             </div>
           </div>
-          <div className="perf flex flex-col justify-between gap-4 bg-mustard/25 p-5 max-sm:border-l-0 max-sm:border-t-2 max-sm:border-dashed max-sm:border-ink">
+          <div className="perf flex flex-col justify-between gap-4 rounded-r-xl bg-sage p-5 max-sm:border-l-0 max-sm:border-t-2 max-sm:border-dashed max-sm:border-ink">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-widest text-ink/60">Time tonight</div>
               <div className="mt-2 flex gap-2">{[3, 5].map((x) => <button key={x} onClick={() => setHours({ ...hours, [t]: x })} className={`flex-1 rounded-lg border-2 border-ink py-1.5 font-mono text-sm font-semibold transition ${h === x ? "bg-ink text-cream" : "bg-cream hover:bg-mustard/50"}`}>{x} h</button>)}</div>
             </div>
             <div>
               <div className="flex items-baseline justify-between"><span className="font-mono text-[10px] uppercase tracking-widest text-ink/60">Checked in</span><b className="font-display text-2xl">{pct}%</b></div>
-              <div className="mt-2 flex h-9 items-end gap-[2px]">{bars.map((b, i) => <span key={i} className={b.on ? "bg-ink" : "bg-ink/20"} style={{ width: b.w * 2, height: "100%" }} />)}</div>
+              <div className="mt-2 flex h-9 items-end gap-[2px]">{bars.map((b, i) => <span key={i} className={b.on ? "bg-forest" : "bg-forest/25"} style={{ width: b.w * 2, height: "100%" }} />)}</div>
               <div className="mt-1 font-mono text-[10px] text-ink/60">{doneMin} / {used} MIN</div>
             </div>
           </div>
@@ -132,18 +132,18 @@ export function Today({ ranked, vocabDue, errorCount, lesson, go }: { ranked: Sk
       </div>
 
       <div>
-        <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-ink/60">Your steps · do them in order</div>
+        <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-stamp-green">Your steps · do them in order</div>
         <div className="space-y-4">
           {chosen.map((x, i) => (
             <div key={i} className={`x-card relative flex items-center gap-4 p-4 ${flags[i] ? "bg-ink/5" : ""}`}>
-              <span className="font-display text-3xl font-bold text-ink/25">{String(i + 1).padStart(2, "0")}</span>
+              <span className={`font-display text-3xl font-bold ${["text-airmail-blue", "text-stamp-green", "text-ink"][i % 3]}`}>{String(i + 1).padStart(2, "0")}</span>
               <button aria-label={flags[i] ? "Mark as not done" : "Mark as done"} onClick={() => setDone({ ...done, [t]: { ...flags, [i]: !flags[i] } })} className={`grid h-7 w-7 shrink-0 place-items-center rounded border-2 border-ink text-sm font-bold transition ${flags[i] ? "bg-ink text-mustard" : "bg-cream text-transparent hover:bg-mustard/50 hover:text-ink/40"}`}>✓</button>
               <div className="min-w-0 flex-1">
                 <div className={`text-[15px] font-semibold leading-snug ${flags[i] ? "text-ink/50 line-through" : ""}`}>{x.t}</div>
                 <div className="mt-1.5 flex items-center gap-2 font-mono text-[11px] uppercase text-ink/60"><span className="rounded border border-ink/40 px-1.5">{x.m} min</span><span>{x.tab}</span></div>
               </div>
               {flags[i] && <span className="stamp pointer-events-none absolute right-24 top-1/2 h-14 w-14 -translate-y-1/2 text-[10px] text-airmail-red">Done</span>}
-              <button className="x-press shrink-0 rounded-lg border-2 border-ink bg-mustard px-4 py-2 text-sm font-bold uppercase tracking-wide shadow-[2px_2px_0_var(--ink)]" onClick={() => go(x.tab)}>Open</button>
+              <button className="x-press shrink-0 rounded-lg border-2 border-ink bg-airmail-blue text-cream px-4 py-2 text-sm font-bold uppercase tracking-wide shadow-[2px_2px_0_var(--ink)]" onClick={() => go(x.tab)}>Open</button>
             </div>
           ))}
         </div>

@@ -1,13 +1,20 @@
 @import "tailwindcss";
 
+/* "Blooming romance", each colour with its own job: ivory page, deep green menu, burgundy text,
+   purple buttons and labels, pink for the current item, soft sage for tip panels. */
 :root {
-  --paper: #f1e9d6;
-  --cream: #fffaf0;
-  --ink: #14213d;
-  --red: #d7263d;
-  --blue: #1d4e9e;
-  --mustard: #f2b134;
-  --green: #2f7d5b;
+  --font-dm-sans: "DM Sans";
+  --paper: #f6f3ec;
+  --cream: #fffdfa;
+  --ink: #4a1230;
+  --red: #c22a2a;
+  --blue: #6d3f87;
+  --mustard: #f3b6c6;
+  --green: #2f7448;
+  --night: #4a1230;
+  --forest: #1f3d2c;
+  --sage: #dcebd2;
+  --lilac: #d8c3ea;
 }
 
 @theme inline {
@@ -18,37 +25,44 @@
   --color-airmail-blue: var(--blue);
   --color-mustard: var(--mustard);
   --color-stamp-green: var(--green);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
-  --font-mono: var(--font-typewriter);
+  --color-night: var(--night);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-lilac: var(--lilac);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-sans);
+  --font-mono: var(--font-dm-sans);
 }
 
 html { color-scheme: light; }
 
 body {
   background-color: var(--paper);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.13  0 0 0 0 0.24  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.20  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .font-display { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.02em; }
-.font-mono { font-family: var(--font-typewriter), ui-monospace, monospace; }
+h1, h2, h3, .font-display { font-family: var(--font-dm-sans), system-ui, sans-serif; letter-spacing: -0.02em; }
+.font-mono { font-family: var(--font-dm-sans), system-ui, sans-serif; }
 
 /* Airmail border, like the edge of an international envelope */
 .airmail {
   height: 12px;
-  background: repeating-linear-gradient(135deg, var(--red) 0 16px, var(--cream) 16px 24px, var(--blue) 24px 40px, var(--cream) 40px 48px);
+  background: repeating-linear-gradient(135deg, var(--ink) 0 16px, var(--mustard) 16px 24px, var(--forest) 24px 40px, var(--blue) 40px 48px);
   border-bottom: 2px solid var(--ink);
 }
 
 /* Ticket-style card: heavy outline and a hard offset shadow */
-.x-card {
-  background: var(--cream);
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--ink);
+@layer components {
+  .x-card {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
 }
 .x-press { transition: transform .12s ease, box-shadow .12s ease; }
 .x-press:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
@@ -58,7 +72,7 @@ h1, h2, h3, .font-display { font-family: var(--font-display), Georgia, serif; le
 .stamp {
   display: inline-grid; place-items: center; text-align: center;
   border: 3px double currentColor; border-radius: 999px;
-  font-family: var(--font-typewriter), monospace; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+  font-family: var(--font-dm-sans), sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
   transform: rotate(-9deg); mix-blend-mode: multiply; opacity: .88;
 }
 
@@ -70,15 +84,17 @@ h1, h2, h3, .font-display { font-family: var(--font-display), Georgia, serif; le
 /* Departure-board digits */
 .flap {
   display: inline-grid; place-items: center; width: 1.6ch; height: 2.1rem; margin-right: 3px;
-  background: linear-gradient(#0d1730 49%, #060c1c 50%); color: var(--mustard);
-  font-family: var(--font-typewriter), monospace; font-weight: 600; font-size: 1.35rem; border-radius: 4px;
+  background: linear-gradient(#3b1027 49%, #240816 50%); color: var(--mustard);
+  font-family: var(--font-dm-sans), sans-serif; font-weight: 600; font-size: 1.35rem; border-radius: 4px;
 }
 
 input, textarea, select { background: var(--cream); border: 2px solid var(--ink) !important; border-radius: 8px !important; }
-input:focus, textarea:focus, select:focus { outline: 3px solid rgb(215 38 61 / .35); outline-offset: 1px; }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+input:focus, textarea:focus, select:focus { outline: 3px solid rgb(109 63 135 / .45); outline-offset: 1px; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 ::selection { background: var(--mustard); color: var(--ink); }
 
 /* The menu never shows a scrollbar. It still scrolls with the wheel or touch on a short screen. */
 .nav-scroll { scrollbar-width: none; scrollbar-color: transparent transparent; -ms-overflow-style: none; }
 .nav-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+

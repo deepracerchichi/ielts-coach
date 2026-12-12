@@ -37,7 +37,7 @@ export function VisualView({ v }: { v: Visual }) {
             <div className="h-56 w-full">
               <ResponsiveContainer>
                 <PieChart>
-                  <Pie data={p.slices} dataKey="value" nameKey="name" outerRadius={80} label={(e) => `${e.name} ${e.value}%`} labelLine={false} stroke="#17233f" strokeWidth={1.5}>
+                  <Pie data={p.slices} dataKey="value" nameKey="name" outerRadius={80} label={(e) => `${e.name} ${e.value}%`} labelLine={false} stroke="#4a1230" strokeWidth={1.5}>
                     {p.slices.map((_, i) => <Cell key={i} fill={PIE[i % PIE.length]} />)}
                   </Pie>
                 </PieChart>
@@ -66,11 +66,11 @@ export function VisualView({ v }: { v: Visual }) {
         {v.maps.map((m) => (
           <div key={m.title}>
             <div className="mb-1 text-center font-display text-lg font-bold">{m.title}</div>
-            <svg viewBox="0 0 100 100" className="w-full rounded-lg border-2 border-ink bg-[#fbf7ea]" role="img" aria-label={`Map ${m.title}`}>
+            <svg viewBox="0 0 100 100" className="w-full rounded-lg border-2 border-ink bg-cream" role="img" aria-label={`Map ${m.title}`}>
               {m.things.map((t) => (
                 <g key={t.label}>
-                  <rect x={t.x} y={t.y} width={t.w} height={t.h} fill={KIND[t.kind]} stroke="#17233f" strokeWidth="0.5" />
-                  <text x={t.x + t.w / 2} y={t.y + t.h / 2 + 1.5} textAnchor="middle" fontSize="4.2" fill="#17233f">{t.label}</text>
+                  <rect x={t.x} y={t.y} width={t.w} height={t.h} fill={KIND[t.kind]} stroke="#4a1230" strokeWidth="0.5" />
+                  <text x={t.x + t.w / 2} y={t.y + t.h / 2 + 1.5} textAnchor="middle" fontSize="4.2" fill="#4a1230">{t.label}</text>
                 </g>
               ))}
             </svg>

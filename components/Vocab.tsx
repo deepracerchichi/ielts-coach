@@ -53,7 +53,7 @@ function Situations({ study }: { study: (deckId: string) => void }) {
         <div className="mt-3 flex flex-wrap gap-2">{list.map((s) => <button key={s.id} className={`x-press rounded-lg border-2 px-3 py-1.5 text-sm font-semibold ${sc.id === s.id ? "border-ink bg-mustard" : "border-ink/40 bg-cream"}`} onClick={() => setSid(s.id)}>{s.title}</button>)}</div>
       </div>
 
-      <div className={`${card} bg-mustard/25`}>
+      <div className={`${card} bg-sage`}>
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-airmail-red">When to use this</div>
         <p className="mt-1 text-[15px] leading-relaxed">{sc.when}</p>
         <button className={`${btn} mt-3`} onClick={() => study(`pb-${sc.id}`)}>Practise these as flashcards</button>
@@ -124,7 +124,7 @@ function Cards({ prog, setProg, deckId, setDeckId }: { prog: Prog; setProg: (f: 
 
   return (
     <div className="space-y-5">
-      <div className={`${card} bg-mustard/25`}>
+      <div className={`${card} bg-sage`}>
         <div className="font-display text-lg font-bold">How this works (3 steps)</div>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           <li>You see a word or phrase. Say out loud what it means, and make a short sentence with it.</li>
@@ -144,7 +144,7 @@ function Cards({ prog, setProg, deckId, setDeckId }: { prog: Prog; setProg: (f: 
             <optgroup label="Topic words and grammar">{DECKS.filter((d) => !d.area).map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</optgroup>
           </select>
         </label>
-        {deck?.ctx && <p className="mt-3 rounded-lg bg-mustard/25 p-3 text-sm"><b>Where to use these:</b> {deck.ctx}</p>}
+        {deck?.ctx && <p className="mt-3 rounded-lg bg-sage p-3 text-sm"><b>Where to use these:</b> {deck.ctx}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
           <span className="font-semibold">{queue.length === 0 ? "No cards left today" : `${queue.length} card${queue.length === 1 ? "" : "s"} left today`}</span>
           <button className={chip(browse)} onClick={() => setBrowse(!browse)}>{browse ? "Back to the cards" : "See the full list"}</button>
@@ -161,7 +161,7 @@ function Cards({ prog, setProg, deckId, setDeckId }: { prog: Prog; setProg: (f: 
                 <div className="mt-4 space-y-3 text-[15px]">
                   {c0.meaning && <p><span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink/55">Meaning</span><br />{c0.meaning}</p>}
                   {c0.eg && <p><span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink/55">Example</span><br /><i>“{c0.eg}”</i></p>}
-                  {(c0.gctx || c0.ctx) && <p className="rounded-lg bg-mustard/25 p-2 text-sm"><b>Use it when:</b> {c0.gctx ?? c0.ctx}</p>}
+                  {(c0.gctx || c0.ctx) && <p className="rounded-lg bg-sage p-2 text-sm"><b>Use it when:</b> {c0.gctx ?? c0.ctx}</p>}
                 </div>
               ) : <p className="mt-3 text-sm text-ink/55">Say it out loud: what does it mean, and when would you use it? Make one sentence. Then press Show answer.</p>}
               <div className="mt-5 flex flex-wrap gap-3">

@@ -77,7 +77,7 @@ function DrillRun({ drill, back, stats, setStats, log, next }: { drill: Drill; b
       <div className={card}>
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-airmail-red">{drill.type}</div>
         <h2 className="font-display text-2xl font-bold">{drill.title}</h2>
-        <p className="mt-2 rounded-lg bg-mustard/25 p-3 text-sm">{drill.howto}</p>
+        <p className="mt-2 rounded-lg bg-sage p-3 text-sm">{drill.howto}</p>
         {drill.passage && <div className="mt-4 whitespace-pre-line rounded-lg border-2 border-ink bg-white p-4 text-[15px] leading-relaxed">{drill.passage}</div>}
         {drill.transcript && <p className="mt-2 text-xs text-ink/55">In the real test you hear this once. Here you read it, so you can study how the answer changes.</p>}
       </div>

@@ -180,7 +180,7 @@ export function Exam({ keys, add, log, onFocus }: { keys: Keys; add: (s: Score) 
       <div className="space-y-3">
         <div className="x-card sticky top-2 z-10 flex items-center justify-between gap-3 px-4 py-3">
           <div className="text-sm font-medium">Cambridge {t.book} · Test {t.test} · {NAME[sec]}</div>
-          <div className={`rounded-md bg-[#0a1226] px-4 py-1 font-mono text-3xl font-semibold tracking-widest ${secs < 300 ? "text-airmail-red" : "text-mustard"}`}>{fmt(secs)}</div>
+          <div className={`rounded-md bg-night px-4 py-1 font-mono text-3xl font-semibold tracking-widest ${secs < 300 ? "text-airmail-red" : "text-mustard"}`}>{fmt(secs)}</div>
           <button className="x-press rounded-lg border-2 border-ink bg-airmail-red px-4 py-1.5 text-sm font-bold uppercase text-cream shadow-[2px_2px_0_var(--ink)]" onClick={() => confirm(`Finish ${NAME[sec]} now?`) && next()}>Finish</button>
         </div>
         <div className="text-center font-mono text-xs font-semibold uppercase tracking-widest text-ink/60">{pace(sec, secs)}</div>
@@ -252,7 +252,7 @@ export function Exam({ keys, add, log, onFocus }: { keys: Keys; add: (s: Score) 
         <div key={name as string} className={card}>
           <div className="mb-2 text-sm font-medium">{name as string}: your mistakes</div>
           <ul className="space-y-2 text-sm">{(r as NonNullable<typeof L>).wrong.map(([n, g, k]) => { const hint = whyWrong(g, k); return <li key={n}>Q{n}: you wrote “{g || "blank"}” · answer: <b>{k}</b>{hint && <span className="block text-xs text-ink/65">{hint}</span>}</li>; })}</ul>
-          <p className="mt-3 rounded-lg bg-mustard/25 p-2 text-xs">How marking works: capital letters, spaces and hyphens do not matter. Spelling does. Brackets in an answer, like wire(s), mean that part is optional. A slash means either answer is accepted. For True / False / Not Given, write just that one answer.</p>
+          <p className="mt-3 rounded-lg bg-sage p-2 text-xs">How marking works: capital letters, spaces and hyphens do not matter. Spelling does. Brackets in an answer, like wire(s), mean that part is optional. A slash means either answer is accepted. For True / False / Not Given, write just that one answer.</p>
         </div>
       ))}
       {order.includes("writing") && (

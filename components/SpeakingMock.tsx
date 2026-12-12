@@ -153,7 +153,7 @@ export function SpeakingMock({ add, say }: { add: (s: { skill: "speaking"; band:
             <p className="text-sm font-semibold">You should say:</p>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px]">{step.card.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
             <div className="mt-5 flex flex-wrap items-center gap-4">
-              <span className="rounded-md bg-[#0a1226] px-4 py-1 font-mono text-3xl font-semibold tracking-widest text-mustard">{fmt(secs)}</span>
+              <span className="rounded-md bg-night px-4 py-1 font-mono text-3xl font-semibold tracking-widest text-mustard">{fmt(secs)}</span>
               <span className="font-semibold">{phase === "prep" ? "Preparation: write 5 or 6 key words" : "Talk now. Keep going until the time ends."}</span>
               {phase === "prep" && <button className={chip(false)} onClick={() => { setPhase("talk"); setSecs(120); }}>Start talking now</button>}
             </div>

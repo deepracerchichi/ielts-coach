@@ -42,7 +42,7 @@ export function Descriptors() {
         <div className="mt-3 flex flex-wrap gap-2">{set.criteria.map((x, i) => <button key={x.name} onClick={() => setCi(i)} className={chip(ci === i)}>{x.name}</button>)}</div>
       </div>
       <div className={card}>
-        <div className="mb-3 rounded-lg bg-mustard/25 p-3 text-sm text-ink"><b>The jump that matters:</b> {c.jump}</div>
+        <div className="mb-3 rounded-lg bg-sage p-3 text-sm text-ink"><b>The jump that matters:</b> {c.jump}</div>
         <ul className="space-y-3 text-sm">{BANDS.map((b) => <li key={b} className="flex gap-3"><span className="w-8 shrink-0 text-lg font-semibold">{b}</span><span>{c.bands[b]}</span></li>)}</ul>
       </div>
     </div>

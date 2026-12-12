@@ -37,18 +37,18 @@ function ModelList({ models, intro }: { models: Model[]; intro: string }) {
 function ChartView({ m }: { m: Model }) {
   const c = m.chart;
   if (!c) return null;
-  const axis = { fontSize: 11, fontFamily: "var(--font-typewriter)" };
+  const axis = { fontSize: 11, fontFamily: "var(--font-dm-sans)" };
   return (
     <div className="mt-4 h-64 rounded-lg border-2 border-ink bg-white p-3">
       <ResponsiveContainer>
         {c.type === "line" ? (
           <LineChart data={c.rows} margin={{ left: -10, right: 10 }}>
-            <CartesianGrid stroke="#14213d22" strokeDasharray="3 4" /><XAxis dataKey={c.xKey} tick={axis} /><YAxis tick={axis} unit="%" /><Tooltip /><Legend />
+            <CartesianGrid stroke="#4a123022" strokeDasharray="3 4" /><XAxis dataKey={c.xKey} tick={axis} /><YAxis tick={axis} unit="%" /><Tooltip /><Legend />
             {c.series.map((x) => <Line key={x.key} dataKey={x.key} name={x.label} stroke={x.color} strokeWidth={3} dot={{ r: 4 }} />)}
           </LineChart>
         ) : (
           <BarChart data={c.rows} margin={{ left: -10, right: 10 }}>
-            <CartesianGrid stroke="#14213d22" strokeDasharray="3 4" /><XAxis dataKey={c.xKey} tick={axis} /><YAxis tick={axis} /><Tooltip /><Legend />
+            <CartesianGrid stroke="#4a123022" strokeDasharray="3 4" /><XAxis dataKey={c.xKey} tick={axis} /><YAxis tick={axis} /><Tooltip /><Legend />
             {c.series.map((x) => <Bar key={x.key} dataKey={x.key} name={x.label} fill={x.color} />)}
           </BarChart>
         )}
@@ -141,7 +141,7 @@ function Upgrades() {
           <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/55">Band 6</div>
           <p className="mt-1 text-[15px]">{u.before}</p>
           {open[i] ? (
-            <div className="mt-3 rounded-lg border-2 border-ink bg-mustard/25 p-3">
+            <div className="mt-3 rounded-lg border-2 border-ink bg-sage p-3">
               <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/70">Band 7+</div>
               <p className="mt-1 text-[15px] font-medium">{u.after}</p>
               <p className="mt-2 text-sm text-ink/80"><b>Why:</b> {u.why}</p>
@@ -170,7 +170,7 @@ function Worked() {
                 <div key={k}>
                   <div className="text-sm font-medium">{i + 1}. {q.q}</div>
                   {open[k] ? (
-                    <div className="mt-2 rounded-lg border-2 border-ink bg-mustard/25 p-3 text-sm"><b>Answer: {q.answer}</b><p className="mt-1">{q.why}</p></div>
+                    <div className="mt-2 rounded-lg border-2 border-ink bg-sage p-3 text-sm"><b>Answer: {q.answer}</b><p className="mt-1">{q.why}</p></div>
                   ) : <button className="mt-2 text-sm underline" onClick={() => setOpen({ ...open, [k]: true })}>Show the answer and the reason</button>}
                 </div>
               );

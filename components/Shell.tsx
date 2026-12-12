@@ -61,7 +61,7 @@ function Links({ tab, setTab, badge, close, compact, fold, setFold }: { tab: str
               aria-expanded={open}
               aria-label={`${g.group} section`}
               title={compact ? `${g.group} (${open ? "fold" : "open"})` : undefined}
-              className={`flex w-full items-center rounded-md px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-mustard transition hover:bg-cream/10 ${compact ? "justify-center" : "gap-2"}`}
+              className={`flex w-full items-center rounded-md px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.25em] ${["text-mustard", "text-lilac", "text-sage"][gi]} transition hover:bg-cream/10 ${compact ? "justify-center" : "gap-2"}`}
             >
               {compact ? <span>0{gi + 1}</span> : <><span className="opacity-70">0{gi + 1}</span>{g.group}<span className="h-px flex-1 bg-cream/20" />{!open && has && <span className="h-2 w-2 rounded-full bg-mustard" />}</>}
               <ChevronDown size={13} className={`shrink-0 transition-transform ${open ? "" : "-rotate-90"} ${compact ? "ml-0.5" : ""}`} />
@@ -99,9 +99,9 @@ const Logo = ({ small }: { small?: boolean }) => (
 
 function Board({ days, compact }: { days: number; compact?: boolean }) {
   const n = String(Math.max(0, days)).padStart(2, "0");
-  if (compact) return <div title={`${days} days to exam`} className="flex flex-col items-center rounded-lg border-2 border-cream/30 bg-[#0a1226] py-2"><span className="flex">{n.split("").map((c, i) => <span key={i} className="flap !mr-0.5 !h-7 !text-base">{c}</span>)}</span><span className="mt-1 font-mono text-[9px] uppercase text-cream/60">days</span></div>;
+  if (compact) return <div title={`${days} days to exam`} className="flex flex-col items-center rounded-lg border-2 border-cream/30 bg-night py-2"><span className="flex">{n.split("").map((c, i) => <span key={i} className="flap !mr-0.5 !h-7 !text-base">{c}</span>)}</span><span className="mt-1 font-mono text-[9px] uppercase text-cream/60">days</span></div>;
   return (
-    <div className="rounded-lg border-2 border-cream/30 bg-[#0a1226] p-3">
+    <div className="rounded-lg border-2 border-cream/30 bg-night p-3">
       <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-cream/60"><span>Departure</span><span className="text-mustard">● {days > 0 ? "on time" : days === 0 ? "boarding" : "gone"}</span></div>
       <div className="flex items-end gap-2"><span>{n.split("").map((c, i) => <span key={i} className="flap">{c}</span>)}</span><span className="pb-1 font-mono text-xs uppercase text-cream/70">days to exam</span></div>
     </div>
@@ -118,7 +118,7 @@ export function Shell({ tab, setTab, badge, daysLeft, focus, children }: { tab: 
   return (
     <div className={`min-h-screen ${focus ? "" : "lg:flex"}`}>
       {!focus && (
-        <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r-2 border-ink bg-ink py-4 text-cream transition-[width] duration-200 lg:flex ${collapsed ? "w-[76px] px-2.5" : "w-72 px-4"}`}>
+        <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r-2 border-ink bg-forest py-4 text-cream transition-[width] duration-200 lg:flex ${collapsed ? "w-[76px] px-2.5" : "w-72 px-4"}`}>
           <div className={`mb-4 flex items-center ${collapsed ? "flex-col gap-3" : "gap-3 px-1"}`}>
             <Logo small={collapsed} />
             {!collapsed && <div className="min-w-0 flex-1"><div className="font-display text-xl font-bold leading-tight">IELTS Coach</div><div className="font-mono text-[10px] uppercase tracking-[0.2em] text-cream/55">Academic</div></div>}
@@ -141,7 +141,7 @@ export function Shell({ tab, setTab, badge, daysLeft, focus, children }: { tab: 
         {!focus && open && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0 bg-ink/60" onClick={() => setOpen(false)} />
-            <div className="absolute right-0 top-0 h-full w-80 overflow-y-auto border-l-2 border-ink bg-ink p-5 text-cream">
+            <div className="absolute right-0 top-0 h-full w-80 overflow-y-auto border-l-2 border-ink bg-forest p-5 text-cream">
               <button aria-label="Close menu" onClick={() => setOpen(false)} className="mb-4 ml-auto block rounded-lg border-2 border-cream/40 p-2"><X size={18} /></button>
               <Links tab={tab} setTab={setTab} badge={badge} close={() => setOpen(false)} fold={fold} setFold={setFold} />
               {daysLeft !== null && <div className="mt-6"><Board days={daysLeft} /></div>}
@@ -152,10 +152,10 @@ export function Shell({ tab, setTab, badge, daysLeft, focus, children }: { tab: 
         <main className={focus ? "mx-auto max-w-[1500px] px-3 pb-16 pt-4 sm:px-6" : "mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-8 lg:pt-10"}>
           {!focus && item && (
             <div className="mb-8">
-              <div className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-airmail-red">{NAV.find((g) => g.items.includes(item))?.group}</div>
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-airmail-blue">{NAV.find((g) => g.items.includes(item))?.group}</div>
               <h1 className="mt-1 font-display text-4xl font-bold leading-[1.05] sm:text-5xl">{item.title}</h1>
               <p className="mt-3 max-w-2xl text-base text-ink/70">{item.sub}</p>
-              <div className="mt-5 h-[3px] w-24 bg-airmail-red" />
+              <div className="mt-5 flex h-[4px] w-32"><span className="flex-1 bg-forest" /><span className="flex-1 bg-airmail-blue" /><span className="flex-1 bg-mustard" /><span className="flex-1 bg-ink" /></div>
             </div>
           )}
           {children}

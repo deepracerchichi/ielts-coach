@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ---- IELTS Coach: copyrighted study material stays OFF GitHub ----
+# Cambridge page images (rendered from your PDFs). They go to private storage later, not to Git.
+#/public/tests/
+# The PDFs and any audio you download
+# *.pdf
+# *.mp3
+# *.wav
+# *.m4a
+# Local scratch / backups of your progress
+#ielts-coach-backup-*.json
